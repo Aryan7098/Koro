@@ -21,11 +21,13 @@ WORKDIR /app
 
 # Copy the pyproject first so pip install caches when deps don't change
 COPY apps/api/pyproject.toml ./
+# psycopg (v3) is the default driver for postgresql:// URLs since SQLAlchemy 2.1;
+# psycopg2 stays for older SQLAlchemy installs.
 RUN pip install --upgrade pip \
     && pip install \
         "fastapi>=0.115" "uvicorn[standard]>=0.32" "pydantic>=2.9" \
         "pydantic-settings>=2.6" "sqlalchemy[asyncio]>=2.0.35" \
-        "asyncpg>=0.30" "psycopg2-binary>=2.9" "alembic>=1.13" \
+        "asyncpg>=0.30" "psycopg2-binary>=2.9" "psycopg[binary]>=3.2" "alembic>=1.13" \
         "pgvector>=0.3" "redis>=5.2" "arq>=0.26" "anthropic>=0.40" \
         "cohere>=5.11" "google-genai>=0.8" "python-jose[cryptography]>=3.3" \
         "passlib[bcrypt]>=1.7" "python-multipart>=0.0.17" \
