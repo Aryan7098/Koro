@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useMemo } from 'react';
 import SoccerBall from './SoccerBall';
 import PitchLines from './PitchLines';
+import { Stands } from './PageBackdrop';
 
 // Ambient stage for the landing page: a stadium at night. Floodlight beams
 // sweep from the roofline, light blobs drift like a rig warming up, a few
@@ -43,9 +44,11 @@ export default function AmbientBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 90% at 50% 0%, rgba(14, 116, 144, 0.12), transparent 55%), radial-gradient(80% 60% at 50% 110%, rgba(6, 78, 59, 0.35), transparent 70%)',
+            'radial-gradient(120% 90% at 50% 0%, rgba(241, 247, 242, 0.06), transparent 55%), radial-gradient(90% 70% at 50% 110%, rgba(22, 101, 52, 0.55), transparent 70%)',
         }}
       />
+
+      <Stands />
 
       {/* Floodlight beams from the roofline */}
       <div
@@ -61,7 +64,7 @@ export default function AmbientBackground() {
         className="absolute -top-24 right-[8%] w-[46vw] max-w-[560px] h-[75vh] animate-floodlight"
         style={{
           background:
-            'linear-gradient(165deg, rgba(186, 230, 253, 0.14), rgba(186, 230, 253, 0.04) 55%, transparent 80%)',
+            'linear-gradient(165deg, rgba(254, 243, 199, 0.13), rgba(254, 243, 199, 0.04) 55%, transparent 80%)',
           clipPath: 'polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%)',
           filter: 'blur(14px)',
           animationDelay: '-5.5s',
@@ -71,19 +74,19 @@ export default function AmbientBackground() {
       {/* Stadium light-rig blobs */}
       <div
         className="absolute -top-20 -left-20 w-[520px] h-[520px] rounded-full blur-3xl opacity-40 animate-blob"
-        style={{ background: 'radial-gradient(circle at 30% 30%, #0d9488, transparent 60%)' }}
+        style={{ background: 'radial-gradient(circle at 30% 30%, #15803d, transparent 60%)' }}
       />
       <div
         className="absolute -bottom-24 -right-16 w-[600px] h-[600px] rounded-full blur-3xl opacity-30 animate-blob"
         style={{
-          background: 'radial-gradient(circle at 70% 70%, #7c3aed, transparent 60%)',
+          background: 'radial-gradient(circle at 70% 70%, #166534, transparent 60%)',
           animationDelay: '6s',
         }}
       />
       <div
         className="absolute top-1/3 left-1/2 w-[400px] h-[400px] rounded-full blur-3xl opacity-25 animate-blob"
         style={{
-          background: 'radial-gradient(circle at 50% 50%, #0284c7, transparent 60%)',
+          background: 'radial-gradient(circle at 50% 50%, #ca8a04, transparent 60%)',
           animationDelay: '12s',
         }}
       />
@@ -106,7 +109,7 @@ export default function AmbientBackground() {
             ease: 'easeInOut',
           }}
         >
-          <SoccerBall size={b.size} surface="#cbd5e1" panel="#1e293b" />
+          <SoccerBall size={b.size} surface="#e1e9e5" panel="#0e1a13" />
         </motion.div>
       ))}
 
@@ -117,10 +120,10 @@ export default function AmbientBackground() {
       >
         {/* Mow stripes */}
         <div
-          className="absolute inset-0 opacity-50 animate-grass-pan"
+          className="absolute inset-0 opacity-90 animate-grass-pan"
           style={{
             background:
-              'repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.10) 0 120px, rgba(16, 185, 129, 0.045) 120px 240px)',
+              'repeating-linear-gradient(90deg, rgba(34, 197, 94, 0.22) 0 120px, rgba(34, 197, 94, 0.10) 120px 240px)',
             maskImage: 'linear-gradient(180deg, transparent, black 30%)',
             WebkitMaskImage: 'linear-gradient(180deg, transparent, black 30%)',
           }}
@@ -128,14 +131,14 @@ export default function AmbientBackground() {
         <PitchLines
           animate={!reduceMotion}
           strokeWidth={2.5}
-          className="w-full text-emerald-400/45 drop-shadow-[0_0_10px_rgba(16,185,129,0.35)]"
+          className="w-full text-[#f1f7f2]/50 drop-shadow-[0_0_8px_rgba(241,247,242,0.35)]"
         />
       </div>
 
       {/* Fade the pitch into the page bottom */}
       <div
         className="absolute bottom-0 left-0 right-0 h-28"
-        style={{ background: 'linear-gradient(180deg, transparent, rgba(6, 11, 22, 0.9))' }}
+        style={{ background: 'linear-gradient(180deg, transparent, rgba(3, 10, 6, 0.9))' }}
       />
     </div>
   );

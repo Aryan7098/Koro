@@ -20,7 +20,7 @@ function WorldCupCrest() {
   return (
     <div className="flex items-center gap-3 animate-kickoff-pop">
       <div className="relative w-14 h-14 rounded-full flex items-center justify-center">
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 opacity-90 animate-shine shadow-glow" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-emerald-500 via-green-500 to-gold-400 opacity-90 animate-shine shadow-glow" />
         <div className="absolute inset-[3px] rounded-full bg-night-950/80" />
         <SoccerBall size={38} spinning className="relative" />
       </div>

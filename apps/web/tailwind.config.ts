@@ -18,6 +18,21 @@ const config: Config = {
         med: '#eab308',        // yellow-500
         high: '#f97316',       // orange-500
         critical: '#dc2626',   // red-600
+        // "Turf at night" neutrals: Tailwind's slate re-tinted toward pitch green at the
+        // same luminance (500 lifted for contrast), so every page re-themes from here.
+        slate: {
+          50: '#f9faf9',
+          100: '#f2f6f4',
+          200: '#e1e9e5',
+          300: '#c8d7cf',
+          400: '#88a998',
+          500: '#6f9180',
+          600: '#415a4c',
+          700: '#2a4637',
+          800: '#182d22',
+          900: '#0e1a13',
+          950: '#040706',
+        },
         // Football theme
         pitch: {
           50: '#ecfdf5',
@@ -34,9 +49,9 @@ const config: Config = {
           500: '#f59e0b',
         },
         night: {
-          800: '#0f1a2e',
-          900: '#0a1122',
-          950: '#060b16',
+          800: '#0f2218',
+          900: '#08150e',
+          950: '#030a06',
         },
       },
       fontFamily: {

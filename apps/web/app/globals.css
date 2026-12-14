@@ -14,16 +14,24 @@
   --pitch-bright: #34d399;
   --sky: #38bdf8;
   --gold: #fbbf24;
-  --night: #060b16;
-  --night-soft: #0a1122;
+  --night: #030a06;
+  --night-soft: #08150e;
+  --turf-dark: #0f331f;
+  --turf-light: #154329;
+  --chalk: #f1f7f2;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Background on html only: a body background would paint over the fixed
+   -z-10 stadium backdrops (negative z-index layers sit below in-flow block backgrounds). */
+html {
+  background: var(--night);
+}
+
 html,
 body {
-  background: var(--night);
-  color: #e2e8f0;
+  color: #e1e9e5;
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -37,18 +45,18 @@ body {
 /* Thin dark scrollbar so long queues feel like part of the broadcast UI */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: #182d22 transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #182d22;
   border-radius: 8px;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #2a4637;
 }
 
 /* Visible keyboard focus everywhere, tuned to the pitch accent */
@@ -168,7 +176,7 @@ body {
 .headline-display {
   font-family: var(--font-display);
   letter-spacing: 0.02em;
-  background: linear-gradient(110deg, #f8fafc 20%, #a7f3d0 45%, #7dd3fc 70%, #f8fafc 95%);
+  background: linear-gradient(110deg, #f8fafc 20%, #bbf7d0 45%, #fcd34d 70%, #f8fafc 95%);
   background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -181,11 +189,33 @@ body {
   letter-spacing: 0.06em;
 }
 
-/* Frosted card used across role pages */
+/* Frosted card used across role pages: a dugout panel under floodlights,
+   lit from above by a faint chalk-white top edge. */
 .card-glass {
-  background: rgba(10, 17, 34, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: linear-gradient(180deg, rgba(14, 34, 23, 0.78), rgba(5, 14, 9, 0.82));
+  border: 1px solid rgba(187, 247, 208, 0.12);
+  box-shadow: inset 0 1px 0 rgba(241, 247, 242, 0.08);
   backdrop-filter: blur(12px);
+}
+
+/* Mown grass: alternating stripe bands, as seen from the stands */
+.turf-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--turf-dark) 0 9vw,
+    var(--turf-light) 9vw 18vw
+  );
+}
+
+/* Crowd in the stands: dots of shirt colours under the roofline */
+.crowd {
+  background-image:
+    radial-gradient(circle, rgba(241, 247, 242, 0.55) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(252, 211, 77, 0.5) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(52, 211, 153, 0.45) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(248, 113, 113, 0.4) 1px, transparent 1.6px);
+  background-size: 7px 6px, 11px 9px, 13px 7px, 17px 11px;
+  background-position: 0 0, 3px 2px, 5px 4px, 9px 1px;
 }
 
 /* ---------------------------------------------------------------------------
