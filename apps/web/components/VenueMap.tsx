@@ -12,7 +12,7 @@ const SEV_FILL: Record<string, string> = {
   CRITICAL: '#dc2626',
   HIGH: '#f97316',
   MED: '#eab308',
-  LOW: '#64748b',
+  LOW: '#85858b',
 };
 
 const TYPE_STROKE: Record<string, string> = {
@@ -74,8 +74,8 @@ export default function VenueMap({ data, onSelect }: Props) {
           }, null);
           const observers = evs.reduce((s, e) => s + e.distinct_observers, 0);
           const r = evs.length ? Math.max(6, Math.min(18, 6 + Math.log2(1 + observers) * 3)) : 4;
-          const fill = worst ? SEV_FILL[worst] : '#334155';
-          const stroke = TYPE_STROKE[n.type] || '#64748b';
+          const fill = worst ? SEV_FILL[worst] : '#2a2a2d';
+          const stroke = TYPE_STROKE[n.type] || '#85858b';
           return (
             <g
               key={n.id}

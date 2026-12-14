@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import StaffLogin from '../../components/StaffLogin';
 import StadiumMap from '../../components/StadiumMap';
 import EvidencePanel from '../../components/EvidencePanel';
-import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import BallLoader from '../../components/BallLoader';
 import {
@@ -75,9 +74,8 @@ export default function OrganizerPage() {
   if (!me) {
     return (
       <main className="min-h-screen p-6">
-        <PageBackdrop accent="purple" />
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-300 transition">
-          <ArrowLeftIcon size={14} /> matchday home
+          <ArrowLeftIcon size={14} /> Matchday home
         </Link>
         <StaffLogin onLogin={setMe} role="organizer" />
       </main>
@@ -88,10 +86,8 @@ export default function OrganizerPage() {
 
   return (
     <main className="min-h-screen p-4 sm:p-6 max-w-6xl mx-auto">
-      <PageBackdrop accent="purple" />
       <RoleHeader
         title="Organizer"
-        gradient="from-purple-300 to-fuchsia-400"
         subtitle={`${me.display_name} · MetLife Stadium · live`}
         right={
           <>
@@ -121,7 +117,6 @@ export default function OrganizerPage() {
               value={metrics.pending_authorizations}
               tone={metrics.pending_authorizations > 0 ? 'critical' : 'default'}
               icon={<LockIcon size={16} />}
-              pulse={metrics.pending_authorizations > 0}
             />
             <MetricTile label="Resolved" value={metrics.events_resolved} tone="ok" icon={<CheckIcon size={16} />} />
             <MetricTile
@@ -150,7 +145,7 @@ export default function OrganizerPage() {
       </section>
 
       <section className="mb-8">
-        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+        <div className="text-xs text-slate-400 mb-2 flex items-center gap-2">
           <span>Live venue map</span>
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         </div>
@@ -194,11 +189,11 @@ export default function OrganizerPage() {
       </section>
 
       <section>
-        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">
+        <div className="text-xs text-slate-400 mb-2">
           Patterns (last 6h)
         </div>
         {patterns.length === 0 && (
-          <div className="text-sm text-slate-500 italic">
+          <div className="text-sm text-slate-500">
             No emergent patterns yet. Once events start clustering by (category × node), they show up here.
           </div>
         )}
@@ -244,17 +239,15 @@ function MetricTile({
   value,
   tone = 'default',
   icon,
-  pulse,
 }: {
   label: string;
   value: number | string;
   tone?: 'default' | 'ok' | 'warn' | 'critical';
   icon?: React.ReactNode;
-  pulse?: boolean;
 }) {
   const style =
     tone === 'critical'
-      ? { border: 'border-red-500/50 shadow-red-500/20', icon: 'text-red-300' }
+      ? { border: 'border-red-500/50', icon: 'text-red-300' }
       : tone === 'warn'
         ? { border: 'border-amber-500/50', icon: 'text-amber-300' }
         : tone === 'ok'
@@ -264,21 +257,13 @@ function MetricTile({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -2 }}
-      className={`p-3 rounded-xl border ${style.border} card-glass shadow-lg relative overflow-hidden`}
+      className={`p-3 rounded-xl border ${style.border} card-glass relative overflow-hidden`}
     >
-      {pulse && (
-        <motion.div
-          className="absolute inset-0 bg-red-500/10"
-          animate={{ opacity: [0.1, 0.4, 0.1] }}
-          transition={{ duration: 1.4, repeat: Infinity }}
-        />
-      )}
       <div className="relative flex items-center gap-2 text-xs text-slate-400">
         {icon && <span className={style.icon}>{icon}</span>}
         {label}
       </div>
-      <div className="relative font-scoreboard text-3xl tracking-wide mt-1 text-slate-100 tabular-nums">
+      <div className="relative font-scoreboard text-3xl mt-1 text-slate-100 tabular-nums">
         {value}
       </div>
     </motion.div>

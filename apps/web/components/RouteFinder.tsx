@@ -59,7 +59,7 @@ export default function RouteFinder({ fromId, me, active, nodesById }: Props) {
   }
 
   if (!fromId) {
-    return <div className="text-sm text-slate-500 italic">Pick where you are above to get directions.</div>;
+    return <div className="text-sm text-slate-500">Pick where you are above to get directions.</div>;
   }
 
   return (
@@ -109,7 +109,7 @@ export default function RouteFinder({ fromId, me, active, nodesById }: Props) {
                   ))}
                 </ol>
                 {/* reason mentions raw node ids; show their names instead */}
-                <div className="mt-2 text-xs text-slate-500 italic">
+                <div className="mt-2 text-xs text-slate-500">
                   {route.reason.replace(/\b[a-z]+_[\w-]+\b/g, (id) => nodesById.get(id)?.name ?? id)}
                 </div>
               </>

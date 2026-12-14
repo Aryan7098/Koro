@@ -43,7 +43,7 @@ export default function SoccerBall({
       width={size}
       height={size}
       viewBox="0 0 100 100"
-      className={`${spinning ? 'animate-ball-spin' : ''} ${className ?? ''}`}
+      className={`${spinning ? '' : ''} ${className ?? ''}`}
       aria-hidden="true"
     >
       <defs>

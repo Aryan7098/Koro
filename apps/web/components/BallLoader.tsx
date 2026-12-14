@@ -18,7 +18,7 @@ export default function BallLoader({ label = 'Warming up…' }: { label?: string
         className="w-8 h-1.5 rounded-full bg-black/60 blur-[2px] animate-ball-shadow"
         aria-hidden="true"
       />
-      <div className="text-xs text-slate-500 uppercase tracking-widest mt-1">{label}</div>
+      <div className="text-xs text-slate-500 mt-1">{label}</div>
     </div>
   );
 }

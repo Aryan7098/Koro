@@ -77,7 +77,6 @@ export default function LanguagePicker({ me, currentLang, onChange }: Props) {
   return (
     <div className="relative">
       <motion.button
-        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.97 }}
         onClick={() => setOpen((v) => !v)}
         className="text-sm px-3 py-2 rounded-full border border-slate-700 hover:border-emerald-500 bg-slate-900/60 flex items-center gap-2"
@@ -102,7 +101,7 @@ export default function LanguagePicker({ me, currentLang, onChange }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-2 w-72 rounded-xl border border-slate-700 bg-slate-900/95 backdrop-blur shadow-2xl z-30 p-1 overflow-hidden"
+            className="absolute right-0 mt-2 w-72 rounded-xl border border-slate-700 bg-slate-900/95 z-30 p-1 overflow-hidden"
           >
             <div className="text-xs text-slate-500 px-3 pt-2 pb-1">
               Choose your language. Some options include accessibility hints so you
@@ -115,7 +114,6 @@ export default function LanguagePicker({ me, currentLang, onChange }: Props) {
               return (
                 <motion.button
                   key={l.code}
-                  whileHover={{ x: 4 }}
                   onClick={() => pick(l.code)}
                   disabled={busy === l.code}
                   className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-3 transition ${

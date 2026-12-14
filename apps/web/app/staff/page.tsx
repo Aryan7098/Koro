@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import StaffLogin from '../../components/StaffLogin';
 import EvidencePanel from '../../components/EvidencePanel';
-import Confetti from '../../components/Confetti';
-import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import {
   ArrowLeftIcon,
@@ -74,7 +72,6 @@ export default function StaffPage() {
   const [flash, setFlash] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
   const [nodes, setNodes] = useState<VenueNode[]>([]);
   const [lineageCache, setLineageCache] = useState<Record<string, EventLineage>>({});
-  const [confettiTrigger, setConfettiTrigger] = useState<number>(0);
 
   const nodesById = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
 
@@ -143,7 +140,6 @@ export default function StaffPage() {
     try {
       await resolveEvent(eventId, reason || undefined);
       setFlash({ kind: 'ok', msg: 'Resolved — reporters notified in their languages.' });
-      setConfettiTrigger(Date.now());
       refresh();
     } catch (e: any) { setFlash({ kind: 'err', msg: e.message }); }
   }
@@ -168,9 +164,8 @@ export default function StaffPage() {
   if (!me) {
     return (
       <main className="min-h-screen p-6">
-        <PageBackdrop accent="amber" />
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-300 transition">
-          <ArrowLeftIcon size={14} /> matchday home
+          <ArrowLeftIcon size={14} /> Matchday home
         </Link>
         <StaffLogin onLogin={setMe} role="staff" />
       </main>
@@ -182,10 +177,8 @@ export default function StaffPage() {
 
   return (
     <main className="min-h-screen p-4 sm:p-6 max-w-5xl mx-auto">
-      <PageBackdrop accent="amber" />
       <RoleHeader
         title="Staff"
-        gradient="from-amber-300 to-red-400"
         subtitle={
           <>
             {me.display_name} · owns{' '}
@@ -220,7 +213,7 @@ export default function StaffPage() {
                   layout
                   className={`ml-2 text-[10px] px-1.5 py-0.5 rounded-full ${
                     t === 'authorize' && criticalCount > 0
-                      ? 'bg-red-600 text-white animate-pulse'
+                      ? 'bg-red-600 text-white'
                       : 'bg-slate-700 text-slate-300'
                   }`}
                 >
@@ -273,7 +266,6 @@ export default function StaffPage() {
       )}
 
       {drilling && <EvidencePanel eventId={drilling} onClose={() => setDrilling(null)} />}
-      <Confetti trigger={confettiTrigger || null} />
     </main>
   );
 }
@@ -317,11 +309,11 @@ function Reporters({ lineage }: { lineage: EventLineage | undefined }) {
               className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-sm text-slate-100"
             >
               {t.lang && (
-                <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 uppercase align-middle">
+                <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 align-middle">
                   {t.lang}
                 </span>
               )}
-              <span className="italic">&ldquo;{t.text}&rdquo;</span>
+              <span>&ldquo;{t.text}&rdquo;</span>
             </div>
           ))}
         </div>
@@ -374,7 +366,7 @@ function EventRow({
       <div className="flex items-baseline gap-2 mb-2 flex-wrap text-xs">
         <span className={`px-1.5 py-0.5 rounded border ${SEV_COLOR[event.severity] || ''}`}>{event.severity}</span>
         <span className={`px-1.5 py-0.5 rounded ${BAND_COLOR[event.confidence_band] || ''}`}>{event.confidence_band}</span>
-        <span className="text-slate-400 uppercase tracking-wider">{event.category}</span>
+        <span className="text-slate-400">{event.category}</span>
         <span className="ml-auto text-slate-500">
           {event.distinct_observers.toLocaleString()} observer(s) · score {event.confidence_score.toFixed(1)}
         </span>
@@ -389,7 +381,7 @@ function EventRow({
           onClick={() => onDrill(event.id)}
           className="text-xs px-2 py-1 rounded border border-slate-700 hover:border-emerald-500 hover:text-emerald-300 transition"
         >
-          view full evidence
+          View full evidence
         </button>
         {children}
       </div>
@@ -424,14 +416,14 @@ function QueueList({
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={() => onResolve(e.id)}
-              className="text-xs px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-medium inline-flex items-center gap-1.5 cursor-pointer transition"
+              className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-white/10 font-medium inline-flex items-center gap-1.5 cursor-pointer transition"
             >
               <CheckIcon size={12} /> Resolve
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={() => onDismiss(e.id)}
-              className="text-xs px-2.5 py-1 rounded-lg bg-red-900/70 hover:bg-red-800/80 text-white inline-flex items-center gap-1.5 cursor-pointer transition"
+              className="text-xs px-2.5 py-1 rounded-lg text-slate-300 hover:text-red-300 hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer transition"
             >
               <XIcon size={12} /> Dismiss
             </motion.button>
@@ -451,7 +443,7 @@ function AuthorizeList({
 }) {
   if (!auths.length) {
     return (
-      <div className="text-sm text-slate-500 mt-6 italic">
+      <div className="text-sm text-slate-500 mt-6">
         No pending authorizations. Safety-critical events auto-surface here even at Rumor confidence.
       </div>
     );
@@ -468,19 +460,12 @@ function AuthorizeList({
             exit={{ opacity: 0 }}
             className={`rounded-xl border-2 ${
               a.event.severity === 'CRITICAL'
-                ? 'border-red-600 bg-red-950/20 shadow-lg shadow-red-900/30'
+                ? 'border-red-600 bg-red-950/20 '
                 : a.event.severity === 'HIGH'
                   ? 'border-orange-600 bg-orange-950/20'
                   : 'border-slate-700 bg-slate-900/40'
             } p-4 relative overflow-hidden`}
           >
-            {a.event.severity === 'CRITICAL' && (
-              <motion.div
-                className="absolute inset-0 bg-red-500/10 pointer-events-none"
-                animate={{ opacity: [0.05, 0.2, 0.05] }}
-                transition={{ duration: 1.6, repeat: Infinity }}
-              />
-            )}
             <div className="relative">
               <div className="flex items-baseline gap-2 mb-2 flex-wrap text-xs">
                 <span className={`px-1.5 py-0.5 rounded border ${SEV_COLOR[a.event.severity] || ''}`}>
@@ -489,7 +474,7 @@ function AuthorizeList({
                 <span className={`px-1.5 py-0.5 rounded ${BAND_COLOR[a.event.confidence_band] || ''}`}>
                   {a.event.confidence_band}
                 </span>
-                <span className="text-slate-400 uppercase tracking-wider">{a.event.category}</span>
+                <span className="text-slate-400">{a.event.category}</span>
                 <span className="ml-auto text-slate-500">
                   proposed: {String((a.proposed_action as any)?.kind || 'action')}
                 </span>
@@ -501,7 +486,7 @@ function AuthorizeList({
                 {a.event.canonical_summary || <i className="text-slate-500">no summary</i>}
               </div>
               {a.event.severity_reason && (
-                <div className="text-xs text-slate-400 italic mb-3">
+                <div className="text-xs text-slate-400 mb-3">
                   severity reasoning: {a.event.severity_reason}
                 </div>
               )}
@@ -520,7 +505,7 @@ function AuthorizeList({
                 <motion.button
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onDeny(a.auth_id)}
-                  className="text-sm px-3 py-1.5 rounded-lg bg-red-800/60 hover:bg-red-700/60 text-white inline-flex items-center gap-1.5 cursor-pointer transition"
+                  className="text-sm px-3 py-1.5 rounded-lg text-slate-300 hover:text-red-300 hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer transition"
                 >
                   <XIcon size={15} /> Deny / dismiss
                 </motion.button>
@@ -565,7 +550,7 @@ function ResolveList({
                       Volunteer submitted completion evidence ({completions.length})
                     </div>
                     {completions.slice(0, 2).map((c) => (
-                      <div key={c.id} className="text-sm text-slate-100 italic">
+                      <div key={c.id} className="text-sm text-slate-100">
                         &ldquo;{c.raw_text}&rdquo;
                         <span className="text-xs text-slate-500 not-italic ml-2">
                           · {c.created_at?.slice(11, 19)}

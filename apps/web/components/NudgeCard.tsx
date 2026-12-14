@@ -36,27 +36,27 @@ export default function NudgeCard({
   const ageSec = Math.max(0, Math.floor((Date.now() - arrivedAt) / 1000));
 
   const containerClass = resolved
-    ? 'p-4 rounded-xl border border-emerald-700 bg-emerald-950/30 shadow-glow'
+    ? 'p-4 rounded-xl border border-emerald-700 bg-emerald-950/30 '
     : 'p-4 rounded-xl border border-slate-700 card-glass';
 
   return (
     <div className={containerClass}>
       <div className="flex items-center gap-2 text-xs text-slate-500 mb-2 flex-wrap">
         {resolved ? (
-          <span className="px-1.5 py-0.5 rounded uppercase tracking-wider text-[10px] bg-emerald-700/60 text-emerald-100">
+          <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-700/60 text-emerald-100">
             RESOLVED
           </span>
         ) : (
           <>
             <span
-              className={`px-1.5 py-0.5 rounded uppercase tracking-wider text-[10px] ${
+              className={`px-1.5 py-0.5 rounded  text-[10px] ${
                 BAND_COLOR[nudge.band] || 'bg-slate-700'
               }`}
             >
               {nudge.band}
             </span>
             <span
-              className={`px-1.5 py-0.5 rounded uppercase tracking-wider text-[10px] ${
+              className={`px-1.5 py-0.5 rounded  text-[10px] ${
                 SEVERITY_COLOR[nudge.severity] || 'bg-slate-700'
               }`}
             >
@@ -104,7 +104,7 @@ export default function NudgeCard({
             </span>
           </div>
           <div className="text-slate-300">{nudge.planned_route.node_names.join(' → ')}</div>
-          <div className="text-slate-500 italic mt-1">{nudge.planned_route.reason}</div>
+          <div className="text-slate-500 mt-1">{nudge.planned_route.reason}</div>
         </div>
       )}
       {reporterCount && reporterCount > 1 && (

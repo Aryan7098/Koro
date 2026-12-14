@@ -60,7 +60,7 @@ export default function StaffLogin({ onLogin, role = 'staff' }: Props) {
       initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-md mx-auto mt-10 p-6 rounded-2xl card-glass shadow-2xl relative overflow-hidden"
+      className="max-w-md mx-auto mt-10 p-6 rounded-2xl card-glass relative overflow-hidden"
     >
       {/* Faint match ball watermark */}
       <div className="absolute -right-10 -top-10 opacity-[0.06] pointer-events-none">
@@ -95,7 +95,7 @@ export default function StaffLogin({ onLogin, role = 'staff' }: Props) {
               </div>
               <ArrowRightIcon
                 size={16}
-                className="text-slate-600 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-emerald-300"
+                className="text-slate-600 opacity-0 -translate-x-1 transition-colors group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-emerald-300"
               />
             </motion.button>
           ))}

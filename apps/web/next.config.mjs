@@ -3,7 +3,9 @@
 // in production (Vercel), set NEXT_PUBLIC_API_BASE_URL to your Fly.io
 // backend URL — e.g. https://echostand-api.fly.dev — and Vercel will
 // substitute it at build time.
-const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
+// API_PROXY_TARGET: dev-only, proxy /api to a remote backend server-side (no CORS needed).
+const apiBase =
+  process.env.API_PROXY_TARGET || process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 
 const nextConfig = {
   reactStrictMode: true,

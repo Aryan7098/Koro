@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import StaffLogin from '../../components/StaffLogin';
-import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import { ArrowLeftIcon } from '../../components/icons';
 import {
@@ -96,9 +95,8 @@ export default function ControlPage() {
   if (!me) {
     return (
       <main className="min-h-screen p-6">
-        <PageBackdrop accent="cyan" />
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-300 transition">
-          <ArrowLeftIcon size={14} /> matchday home
+          <ArrowLeftIcon size={14} /> Matchday home
         </Link>
         <StaffLogin onLogin={setMe} role="staff" />
       </main>
@@ -109,10 +107,8 @@ export default function ControlPage() {
 
   return (
     <main className="min-h-screen p-4 sm:p-6 max-w-5xl mx-auto">
-      <PageBackdrop accent="cyan" />
       <RoleHeader
         title="Operations Panel"
-        gradient="from-cyan-300 to-emerald-400"
         subtitle={
           <>
             {me.display_name} · training scenarios &amp; live incident injection
@@ -142,7 +138,7 @@ export default function ControlPage() {
       )}
 
       <section className="mb-6">
-        <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">Training scenarios</div>
+        <div className="text-xs text-slate-500 mb-2">Training scenarios</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {scenarios.map((s) => (
             <div key={s.name} className="p-4 rounded border border-slate-800 bg-slate-900/40">
@@ -165,7 +161,7 @@ export default function ControlPage() {
       <section className="mb-6 p-4 rounded border border-slate-800 bg-slate-900/40">
         <div className="flex items-center justify-between mb-2">
           <div>
-            <div className="text-xs text-slate-500 uppercase tracking-wider">Status</div>
+            <div className="text-xs text-slate-500">Status</div>
             <div className="text-sm mt-1">
               {running ? (
                 <span className="text-emerald-300">
@@ -206,7 +202,7 @@ export default function ControlPage() {
       </section>
 
       <section>
-        <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">
+        <div className="text-xs text-slate-500 mb-2">
           Inject one step
         </div>
         <div className="p-4 rounded border border-slate-800 bg-slate-900/40">

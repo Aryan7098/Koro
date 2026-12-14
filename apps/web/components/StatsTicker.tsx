@@ -1,44 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { PublicStats, publicStats } from '../lib/api';
-import { RadioIcon } from './icons';
+import PitchLines from './PitchLines';
 
-// Stadium-scoreboard ticker under the landing hero. Bebas Neue numerals,
-// a faint LED scanline drifting over the strip, numbers counting up on
-// change, and the whole band scrolling like a perimeter advertising board.
-// Hovering pauses the scroll (CSS) so values can actually be read.
+// The landing page's one rich moment: the pitch as a tactics board, chalk lines
+// on mown grass, with the venue's real live figures set on it like a scoreboard.
 
-function useAnimatedNumber(target: number, durationMs = 800): number {
-  const [value, setValue] = useState(target);
-  useEffect(() => {
-    const start = value;
-    const t0 = performance.now();
-    let frame: number;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / durationMs);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setValue(Math.round(start + (target - start) * eased));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target]);
-  return value;
-}
-
-function Stat({ label, value, suffix }: { label: string; value: number; suffix?: string }) {
-  const n = useAnimatedNumber(value);
+function Figure({ label, value }: { label: string; value: number | undefined }) {
   return (
-    <span className="inline-flex items-baseline gap-2 mx-6 whitespace-nowrap">
-      <span className="font-scoreboard text-emerald-300 tabular-nums text-2xl leading-none animate-led-flicker">
-        {n.toLocaleString()}
-        {suffix}
-      </span>
-      <span className="text-slate-400 text-xs uppercase tracking-widest">{label}</span>
-    </span>
+    <div>
+      <div className="font-scoreboard text-4xl leading-none text-white tabular-nums">
+        {value === undefined ? '–' : value.toLocaleString()}
+      </div>
+      <div className="mt-1 text-sm text-white/70">{label}</div>
+    </div>
   );
 }
 
@@ -61,65 +37,24 @@ export default function StatsTicker() {
     };
   }, []);
 
-  // A default "ambient" value while stats load, so the ticker isn't empty
-  const s = stats || {
-    reports_seen_24h: 0,
-    events_seen_24h: 0,
-    events_resolved_24h: 0,
-    events_open_now: 0,
-    languages_seen_24h: 6,
-  };
-
-  const strip = (
-    <>
-      <Stat label="reports fused (24h)" value={s.reports_seen_24h} />
-      <span className="text-emerald-900">●</span>
-      <Stat label="canonical events" value={s.events_seen_24h} />
-      <span className="text-emerald-900">●</span>
-      <Stat label="resolved" value={s.events_resolved_24h} />
-      <span className="text-emerald-900">●</span>
-      <Stat label="open right now" value={s.events_open_now} />
-      <span className="text-emerald-900">●</span>
-      <Stat label="languages seen" value={s.languages_seen_24h} />
-      <span className="text-emerald-900">●</span>
-      <span className="inline-flex items-center gap-2 mx-6 whitespace-nowrap text-emerald-300">
-        <RadioIcon size={15} className="text-emerald-400" />
-        <span className="text-xs uppercase tracking-widest">live</span>
-      </span>
-    </>
-  );
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.4 }}
-      className="relative overflow-hidden py-3.5 border-y border-emerald-500/20 bg-night-900/70 backdrop-blur"
+    <div
+      className="relative rounded-2xl overflow-hidden border border-white/10 aspect-[1050/680]"
+      style={{
+        background: 'repeating-linear-gradient(90deg, #14532d 0 9.09%, #166534 9.09% 18.18%)',
+      }}
     >
-      {/* LED grid texture */}
-      <div
-        className="absolute inset-0 opacity-[0.15] pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, rgba(52, 211, 153, 0.5) 1px, transparent 1px)',
-          backgroundSize: '6px 6px',
-        }}
-      />
-      {/* Drifting scanline */}
-      <div
-        className="absolute left-0 right-0 h-8 animate-scanline pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.08), transparent)',
-        }}
-      />
-      <div className="relative flex animate-marquee w-max">
-        {strip}
-        {/* Second copy makes the loop seamless — hidden from screen readers */}
-        <div className="contents" aria-hidden="true">
-          {strip}
-        </div>
+      <PitchLines animate={false} strokeWidth={3} className="absolute inset-0 w-full h-full text-white/55" />
+      <div className="absolute inset-x-0 top-0 p-5 flex items-center gap-2 text-sm text-white/80">
+        <span className="w-2 h-2 rounded-full bg-red-500" aria-hidden="true" />
+        Live at MetLife Stadium
       </div>
-    </motion.div>
+      <div className="absolute inset-x-0 bottom-0 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-gradient-to-t from-black/70 to-transparent pt-12">
+        <Figure label="Open right now" value={stats?.events_open_now} />
+        <Figure label="Reports in 24h" value={stats?.reports_seen_24h} />
+        <Figure label="Resolved in 24h" value={stats?.events_resolved_24h} />
+        <Figure label="Languages in 24h" value={stats?.languages_seen_24h} />
+      </div>
+    </div>
   );
 }

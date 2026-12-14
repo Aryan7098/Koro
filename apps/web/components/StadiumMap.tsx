@@ -14,7 +14,7 @@ const SEV_FILL: Record<string, string> = {
   CRITICAL: '#dc2626',
   HIGH: '#f97316',
   MED: '#eab308',
-  LOW: '#64748b',
+  LOW: '#85858b',
 };
 
 const NODE_STROKE: Record<string, string> = {
@@ -22,7 +22,7 @@ const NODE_STROKE: Record<string, string> = {
   restroom: '#0ea5e9',
   medical: '#ef4444',
   section: '#94a3b8',
-  concourse: '#475569',
+  concourse: '#3a3a3e',
   vendor: '#f59e0b',
   exit: '#fb923c',
   transit: '#818cf8',
@@ -84,7 +84,7 @@ export default function StadiumMap({ data, onSelect }: Props) {
   }, [events]);
 
   return (
-    <div className="w-full overflow-x-auto rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 shadow-2xl">
+    <div className="w-full overflow-x-auto rounded-2xl border border-slate-700 bg-slate-950">
       <svg viewBox="0 0 1100 720" className="w-full min-w-[700px]">
         <defs>
           <radialGradient id="field" cx="50%" cy="50%" r="50%">
@@ -93,23 +93,16 @@ export default function StadiumMap({ data, onSelect }: Props) {
             <stop offset="100%" stopColor="#052e16" />
           </radialGradient>
           <radialGradient id="bowl" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1e293b" stopOpacity="0" />
-            <stop offset="60%" stopColor="#1e293b" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#0f172a" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="#232325" stopOpacity="0" />
+            <stop offset="60%" stopColor="#232325" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#19191b" stopOpacity="0.8" />
           </radialGradient>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {/* Bowl */}
-        <ellipse cx="550" cy="360" rx="500" ry="330" fill="#1e293b" opacity="0.35" />
-        <ellipse cx="550" cy="360" rx="415" ry="270" fill="#334155" opacity="0.4" />
-        <ellipse cx="550" cy="360" rx="330" ry="210" fill="#475569" opacity="0.45" />
+        <ellipse cx="550" cy="360" rx="500" ry="330" fill="#232325" opacity="0.35" />
+        <ellipse cx="550" cy="360" rx="415" ry="270" fill="#2a2a2d" opacity="0.4" />
+        <ellipse cx="550" cy="360" rx="330" ry="210" fill="#3a3a3e" opacity="0.45" />
 
         {/* The pitch — a proper rectangle with World Cup markings */}
         <g>
@@ -143,11 +136,11 @@ export default function StadiumMap({ data, onSelect }: Props) {
 
         {/* Compass */}
         <g transform="translate(70,70)" opacity="0.6">
-          <circle cx="0" cy="0" r="22" fill="#0f172a" stroke="#334155" />
+          <circle cx="0" cy="0" r="22" fill="#19191b" stroke="#2a2a2d" />
           <text x="0" y="-9" textAnchor="middle" fontSize="10" fill="#94a3b8">N</text>
-          <text x="0" y="17" textAnchor="middle" fontSize="10" fill="#64748b">S</text>
-          <text x="-13" y="4" textAnchor="middle" fontSize="10" fill="#64748b">W</text>
-          <text x="13" y="4" textAnchor="middle" fontSize="10" fill="#64748b">E</text>
+          <text x="0" y="17" textAnchor="middle" fontSize="10" fill="#85858b">S</text>
+          <text x="-13" y="4" textAnchor="middle" fontSize="10" fill="#85858b">W</text>
+          <text x="13" y="4" textAnchor="middle" fontSize="10" fill="#85858b">E</text>
           <polygon points="0,-6 -3,4 0,1 3,4" fill="#f43f5e" />
         </g>
 
@@ -162,8 +155,8 @@ export default function StadiumMap({ data, onSelect }: Props) {
                 cx={n.x}
                 cy={n.y}
                 r={4}
-                fill="#0f172a"
-                stroke={NODE_STROKE[n.type] || '#64748b'}
+                fill="#19191b"
+                stroke={NODE_STROKE[n.type] || '#85858b'}
                 strokeWidth={1.2}
                 fillOpacity={0.7}
               />
@@ -182,8 +175,8 @@ export default function StadiumMap({ data, onSelect }: Props) {
           }, null);
           const observers = evs.reduce((s, e) => s + e.distinct_observers, 0);
           const r = Math.max(11, Math.min(24, 11 + Math.log2(1 + observers) * 3));
-          const fill = worst ? SEV_FILL[worst] : '#0f172a';
-          const stroke = NODE_STROKE[n.type] || '#64748b';
+          const fill = worst ? SEV_FILL[worst] : '#19191b';
+          const stroke = NODE_STROKE[n.type] || '#85858b';
           const pulsing = worst === 'CRITICAL' || worst === 'HIGH';
           const label = shortName(n.name);
 
@@ -213,7 +206,6 @@ export default function StadiumMap({ data, onSelect }: Props) {
                 fillOpacity={0.92}
                 stroke={stroke}
                 strokeWidth={2.5}
-                filter="url(#glow)"
               />
               <text
                 x={n.x}
@@ -234,7 +226,7 @@ export default function StadiumMap({ data, onSelect }: Props) {
                   width={Math.max(120, label.length * 7.4)}
                   height="18"
                   rx="6"
-                  fill="#0f172a"
+                  fill="#19191b"
                   fillOpacity="0.85"
                   stroke={stroke}
                   strokeOpacity="0.6"
@@ -254,7 +246,7 @@ export default function StadiumMap({ data, onSelect }: Props) {
           );
         })}
 
-        <text x="30" y="705" fontSize="10" fill="#334155">MetLife Stadium · East Rutherford, NJ</text>
+        <text x="30" y="705" fontSize="10" fill="#2a2a2d">MetLife Stadium · East Rutherford, NJ</text>
       </svg>
       <div className="p-3 text-xs text-slate-400 flex gap-4 flex-wrap border-t border-slate-800 bg-slate-950/40">
         {['CRITICAL', 'HIGH', 'MED', 'LOW'].map((s) => (

@@ -85,13 +85,13 @@ export default function LocationPicker({ nodes, value, onChange }: Props) {
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-30 mt-1 w-full max-h-72 overflow-auto rounded-lg border border-slate-700 bg-slate-950/95 backdrop-blur shadow-xl py-1"
+          className="absolute z-30 mt-1 w-full max-h-72 overflow-auto rounded-lg border border-slate-700 bg-slate-950/95 py-1"
         >
           {matches.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">No match</li>}
           {matches.map((n, i) => (
             <li key={n.id} role="presentation">
               {(i === 0 || matches[i - 1].type !== n.type) && (
-                <div className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-slate-500">{n.type}</div>
+                <div className="px-3 pt-2 pb-1 text-[10px] text-slate-500">{n.type}</div>
               )}
               <div
                 id={`${listId}-${n.id}`}

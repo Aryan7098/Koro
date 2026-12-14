@@ -9,7 +9,6 @@ import NudgeCard from '../../components/NudgeCard';
 import MediaAttach from '../../components/MediaAttach';
 import LocationPicker from '../../components/LocationPicker';
 import RouteFinder from '../../components/RouteFinder';
-import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import { CheckIcon, UsersIcon } from '../../components/icons';
 import { label as categoryLabel } from '../../lib/categories';
@@ -178,10 +177,8 @@ export default function FanPage() {
 
   return (
     <main className="min-h-screen p-4 sm:p-6 max-w-3xl mx-auto">
-      <PageBackdrop accent="sky" />
       <RoleHeader
         title="Fan"
-        gradient="from-sky-300 to-cyan-400"
         subtitle="MetLife Stadium · anonymous session"
         right={<LanguagePicker me={me} currentLang={lang} onChange={onLangChange} />}
       />
@@ -191,7 +188,7 @@ export default function FanPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="mb-5 rounded-2xl card-glass p-4 shadow-lg"
+        className="mb-5 rounded-2xl card-glass p-4"
       >
         <label htmlFor="report-text" className="flex items-center gap-2 text-sm font-medium text-slate-200 mb-2">
           <span>What&apos;s happening?</span>
@@ -220,11 +217,11 @@ export default function FanPage() {
       {/* Location + accessibility, tucked below the star */}
       <section className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <div className="text-xs text-slate-400 mb-1 uppercase tracking-wider">Where are you?</div>
+          <div className="text-xs text-slate-400 mb-1">Where are you?</div>
           <LocationPicker nodes={sortedNodes} value={nodeHint} onChange={onNodeChange} />
         </div>
         <div>
-          <div className="text-xs text-slate-400 mb-1 uppercase tracking-wider">Accessibility</div>
+          <div className="text-xs text-slate-400 mb-1">Accessibility</div>
           <AccessibilityDrawer me={me} onUpdate={setMe} />
         </div>
       </section>
@@ -248,7 +245,7 @@ export default function FanPage() {
       </AnimatePresence>
 
       <section className="mb-6">
-        <div className="text-xs text-slate-400 mb-2 uppercase tracking-wider">
+        <div className="text-xs text-slate-400 mb-2">
           Tap a category to send
         </div>
         <CategoryGrid lang={lang} disabled={pending} onPick={pickCategory} />
@@ -268,14 +265,14 @@ export default function FanPage() {
       </section>
 
       <section aria-labelledby="route-heading" className="mb-6">
-        <h2 id="route-heading" className="text-xs text-slate-400 mb-2 uppercase tracking-wider">Get me to the nearest…</h2>
+        <h2 id="route-heading" className="text-xs text-slate-400 mb-2">Get me to the nearest…</h2>
         <RouteFinder key={nodeHint} fromId={nodeHint} me={me} active={active} nodesById={nodesById} />
       </section>
 
       <section aria-labelledby="live-guidance-heading">
-        <h2 id="live-guidance-heading" className="text-xs text-slate-400 mb-2 uppercase tracking-wider">Live guidance</h2>
+        <h2 id="live-guidance-heading" className="text-xs text-slate-400 mb-2">Live guidance</h2>
         {nudges.length === 0 && (
-          <div className="text-sm text-slate-500 italic">
+          <div className="text-sm text-slate-500">
             Nothing yet. When something happens near you, guidance appears here in your language.
           </div>
         )}

@@ -41,7 +41,7 @@ export default function MediaAttach({ attached, onChange }: Props) {
           'uploading…'
         ) : (
           <>
-            <CameraIcon size={14} /> attach photo
+            <CameraIcon size={14} /> Attach photo
           </>
         )}
         <input

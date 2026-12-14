@@ -43,7 +43,7 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/70 flex items-start justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -54,11 +54,11 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl mt-10 rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"
+        className="w-full max-w-3xl mt-10 rounded-2xl border border-slate-700 bg-slate-950"
       >
         <div className="flex items-center justify-between p-4 border-b border-slate-800">
           <div>
-            <div className="text-xs text-slate-500 uppercase tracking-wider">Evidence lineage</div>
+            <div className="text-xs text-slate-500">Evidence lineage</div>
             <div className="text-sm text-slate-400 mt-0.5">event {eventId.slice(0, 8)}…</div>
           </div>
           <button
@@ -75,7 +75,7 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
           {data && (
             <div className="space-y-6">
               <section>
-                <div className="text-xs text-slate-500 uppercase tracking-wider mb-1">Event</div>
+                <div className="text-xs text-slate-500 mb-1">Event</div>
                 <div className="p-3 rounded bg-slate-900/60 border border-slate-800 text-sm space-y-1">
                   <div><span className="text-slate-500">summary:</span> {data.event.canonical_summary || '—'}</div>
                   <div className="flex gap-2 text-xs flex-wrap">
@@ -89,7 +89,7 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
               </section>
 
               <section>
-                <div className="text-xs text-slate-500 uppercase tracking-wider mb-1">
+                <div className="text-xs text-slate-500 mb-1">
                   Reports ({data.reports.length})
                 </div>
                 <div className="space-y-2">
@@ -106,12 +106,12 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
                         <div className="flex items-baseline gap-2 text-xs text-slate-500 mb-2 flex-wrap">
                           <span className="px-1.5 py-0.5 rounded bg-slate-800">{r.source}</span>
                           {r.raw_language && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-800 uppercase">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-800">
                               {r.raw_language}
                             </span>
                           )}
                           {r.confirm_value && (
-                            <span className="px-1.5 py-0.5 rounded bg-slate-800 uppercase">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-800">
                               {r.confirm_value}
                             </span>
                           )}
@@ -123,9 +123,9 @@ export default function EvidencePanel({ eventId, onClose }: Props) {
                           <span className="ml-auto">{r.created_at?.slice(11, 19)}</span>
                         </div>
                         {text ? (
-                          <div className="text-slate-100 text-base italic">&ldquo;{text}&rdquo;</div>
+                          <div className="text-slate-100 text-base">&ldquo;{text}&rdquo;</div>
                         ) : (
-                          <div className="text-slate-500 italic">(user tapped a category without typing)</div>
+                          <div className="text-slate-500">(user tapped a category without typing)</div>
                         )}
                         {showCanonical && (
                           <div className="text-xs text-slate-500 mt-1">
@@ -209,7 +209,7 @@ function LedgerTimeline({ ledger }: { ledger: EventLineage['ledger'] }) {
 
   return (
     <section>
-      <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">
+      <div className="text-xs text-slate-500 mb-2">
         Timeline ({ledger.length})
       </div>
       <div className="space-y-1.5">
@@ -233,7 +233,7 @@ function LedgerTimeline({ ledger }: { ledger: EventLineage['ledger'] }) {
                   {le.created_at?.slice(11, 19)}
                 </span>
               </div>
-              {le.notes && <div className="text-xs text-slate-500 italic mt-1">{le.notes}</div>}
+              {le.notes && <div className="text-xs text-slate-500 mt-1">{le.notes}</div>}
               {Object.keys(le.payload || {}).length > 0 && (
                 <button
                   onClick={() => setShowRaw((cur) => ({ ...cur, [le.id]: !cur[le.id] }))}

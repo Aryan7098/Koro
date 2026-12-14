@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import StaffLogin from '../../components/StaffLogin';
 import EvidencePanel from '../../components/EvidencePanel';
 import MediaAttach from '../../components/MediaAttach';
-import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import {
   ArrowLeftIcon,
@@ -120,9 +119,8 @@ export default function VolunteerPage() {
   if (!me) {
     return (
       <main className="min-h-screen p-6">
-        <PageBackdrop accent="emerald" />
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-300 transition">
-          <ArrowLeftIcon size={14} /> matchday home
+          <ArrowLeftIcon size={14} /> Matchday home
         </Link>
         <StaffLogin onLogin={setMe} role="volunteer" />
       </main>
@@ -131,10 +129,8 @@ export default function VolunteerPage() {
 
   return (
     <main className="min-h-screen p-4 sm:p-6 max-w-4xl mx-auto">
-      <PageBackdrop accent="emerald" />
       <RoleHeader
         title="Volunteer"
-        gradient="from-emerald-300 to-teal-400"
         subtitle={`${me.display_name} · ${me.zone ? `zone: ${me.zone}` : 'all zones'}`}
         right={
           <button
@@ -162,13 +158,13 @@ export default function VolunteerPage() {
       {/* Active tasks — dispatched from staff */}
       <section className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <div className="text-xs text-emerald-300 uppercase tracking-wider">
+          <div className="text-xs text-emerald-300">
             Active tasks · dispatched by staff ({active.length})
           </div>
           {active.length > 0 && <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />}
         </div>
         {!active.length && (
-          <div className="text-sm text-slate-500 italic">
+          <div className="text-sm text-slate-500">
             No active tasks. When staff dispatches an event to your zone, it appears here with the
             full context and a form to submit completion evidence.
           </div>
@@ -190,11 +186,11 @@ export default function VolunteerPage() {
 
       {/* Verify queue — RUMOR/PROBABLE */}
       <section className="mb-8">
-        <div className="text-xs text-slate-400 uppercase tracking-wider mb-2">
+        <div className="text-xs text-slate-400 mb-2">
           Verify queue · confirm what fans are reporting ({verify.length})
         </div>
         {!verify.length && (
-          <div className="text-sm text-slate-500 italic">
+          <div className="text-sm text-slate-500">
             Nothing to verify. When a rumor lands nearby, walk over and confirm what fans reported.
           </div>
         )}
@@ -217,7 +213,7 @@ export default function VolunteerPage() {
       {/* Legacy scripts panel — kept below as reference */}
       {scripts.length > 0 && (
         <section>
-          <div className="text-xs text-slate-500 uppercase tracking-wider mb-2">
+          <div className="text-xs text-slate-500 mb-2">
             Live scripts (context)
           </div>
           <div className="space-y-2">
@@ -226,7 +222,7 @@ export default function VolunteerPage() {
                 <div className="text-xs text-slate-500 mb-1">
                   {s.category} · {s.severity} · {s.node_id}
                 </div>
-                <div className="italic text-slate-300">&ldquo;{s.say}&rdquo;</div>
+                <div className="text-slate-300">&ldquo;{s.say}&rdquo;</div>
               </div>
             ))}
           </div>
@@ -289,9 +285,9 @@ function ActiveTaskCard({
         <span className={`px-1.5 py-0.5 rounded ${BAND_COLOR[task.confidence_band] || ''}`}>
           {task.confidence_band}
         </span>
-        <span className="text-slate-400 uppercase tracking-wider">{task.category}</span>
-        <span className="ml-auto text-emerald-300 text-[10px] uppercase tracking-wider font-medium inline-flex items-center gap-1">
-          <SendIcon size={12} /> DISPATCHED — Take action
+        <span className="text-slate-400">{task.category}</span>
+        <span className="ml-auto text-emerald-300 text-[10px] font-medium inline-flex items-center gap-1">
+          <SendIcon size={12} /> Dispatched to you
         </span>
       </div>
       <div className="text-sm text-slate-400 mb-2">
@@ -299,7 +295,7 @@ function ActiveTaskCard({
       </div>
       {task.recent_reports && task.recent_reports.length > 0 ? (
         <div className="mb-3">
-          <div className="text-[10px] uppercase tracking-wider text-emerald-300/70 mb-1.5">
+          <div className="text-[10px] text-emerald-300/70 mb-1.5">
             What fans reported
           </div>
           <div className="space-y-1.5">
@@ -309,11 +305,11 @@ function ActiveTaskCard({
                 className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-sm text-slate-100"
               >
                 {r.language && (
-                  <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 uppercase align-middle">
+                  <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 align-middle">
                     {r.language}
                   </span>
                 )}
-                <span className="italic">&ldquo;{r.text}&rdquo;</span>
+                <span>&ldquo;{r.text}&rdquo;</span>
               </div>
             ))}
           </div>
@@ -334,7 +330,7 @@ function ActiveTaskCard({
             <CheckIcon size={13} />
             Completion evidence already submitted ({task.completion!.count})
           </div>
-          <div className="text-sm text-slate-200 italic">
+          <div className="text-sm text-slate-200">
             &ldquo;{task.completion!.latest_text}&rdquo;
           </div>
           <div className="text-xs text-slate-500 mt-1">
@@ -363,13 +359,13 @@ function ActiveTaskCard({
               disabled={busy || text.trim().length < 5}
               className="text-sm px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-50 text-white font-medium inline-flex items-center gap-1.5 cursor-pointer transition"
             >
-              <CheckIcon size={15} /> Submit — task complete
+              <CheckIcon size={15} /> Mark task complete
             </motion.button>
             <button
               onClick={() => onDrill(task.id)}
               className="text-sm px-3 py-1.5 rounded border border-slate-700 hover:border-slate-500"
             >
-              view full evidence
+              View full evidence
             </button>
           </div>
         </div>
@@ -403,7 +399,7 @@ function VerifyCard({
         <span className={`px-1.5 py-0.5 rounded ${BAND_COLOR[task.confidence_band] || ''}`}>
           {task.confidence_band}
         </span>
-        <span className="text-slate-400 uppercase tracking-wider">{task.category}</span>
+        <span className="text-slate-400">{task.category}</span>
         <span className="ml-auto text-slate-500">
           {task.distinct_observers.toLocaleString()} fan report{task.distinct_observers === 1 ? '' : 's'}
           {langs.length > 0 && ` · ${langs.join('/').toUpperCase()}`}
@@ -417,11 +413,11 @@ function VerifyCard({
 
       {/* THE QUEUE — what fans actually said, in their own languages */}
       <div className="mb-3">
-        <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5">
+        <div className="text-[10px] text-slate-500 mb-1.5">
           What fans reported ({reports.length})
         </div>
         {reports.length === 0 ? (
-          <div className="text-sm text-slate-500 italic">
+          <div className="text-sm text-slate-500">
             (fans tapped this category without typing a description)
           </div>
         ) : (
@@ -432,11 +428,11 @@ function VerifyCard({
                 className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-sm text-slate-100"
               >
                 {r.language && (
-                  <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 uppercase align-middle">
+                  <span className="mr-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 align-middle">
                     {r.language}
                   </span>
                 )}
-                <span className="italic">&ldquo;{r.text}&rdquo;</span>
+                <span>&ldquo;{r.text}&rdquo;</span>
                 {r.at && (
                   <span className="ml-2 text-[10px] text-slate-500 not-italic">
                     · {r.at.slice(11, 19)}
@@ -460,7 +456,7 @@ function VerifyCard({
         <motion.button
           whileTap={{ scale: 0.97 }}
           onClick={() => onDeny(task.id)}
-          className="text-sm px-3 py-1.5 rounded-lg bg-red-800/60 hover:bg-red-700/60 text-white inline-flex items-center gap-1.5 cursor-pointer transition"
+          className="text-sm px-3 py-1.5 rounded-lg text-slate-300 hover:text-red-300 hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer transition"
         >
           <XIcon size={15} /> Deny — nothing here
         </motion.button>

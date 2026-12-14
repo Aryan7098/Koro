@@ -72,7 +72,7 @@ export default function CategoryGrid({ lang, disabled, onPick }: Props) {
             className={`p-4 rounded-xl border-2 text-left transition-colors duration-200 disabled:opacity-40 bg-slate-900/30 hover:bg-slate-800/50 cursor-pointer group ${bias.border}`}
           >
             <span
-              className={`inline-flex w-10 h-10 items-center justify-center rounded-lg bg-slate-950/60 mb-2 ${bias.icon} transition-transform duration-200 group-hover:scale-110 group-active:scale-95`}
+              className={`inline-flex w-10 h-10 items-center justify-center rounded-lg bg-slate-950/60 mb-2 ${bias.icon} transition-transform duration-200 `}
             >
               <Icon size={22} />
             </span>
@@ -80,7 +80,7 @@ export default function CategoryGrid({ lang, disabled, onPick }: Props) {
               {label(c.id, lang)}
             </div>
             {c.safety_critical && (
-              <div className="text-[10px] uppercase text-red-400 mt-1 tracking-wider">
+              <div className="text-[10px] text-red-400 mt-1">
                 safety-critical
               </div>
             )}
