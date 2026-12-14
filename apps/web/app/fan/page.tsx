@@ -7,6 +7,8 @@ import AccessibilityDrawer from '../../components/AccessibilityDrawer';
 import CategoryGrid from '../../components/CategoryGrid';
 import NudgeCard from '../../components/NudgeCard';
 import MediaAttach from '../../components/MediaAttach';
+import LocationPicker from '../../components/LocationPicker';
+import RouteFinder from '../../components/RouteFinder';
 import PageBackdrop from '../../components/PageBackdrop';
 import RoleHeader from '../../components/RoleHeader';
 import { CheckIcon, UsersIcon } from '../../components/icons';
@@ -217,21 +219,10 @@ export default function FanPage() {
 
       {/* Location + accessibility, tucked below the star */}
       <section className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="block">
+        <div>
           <div className="text-xs text-slate-400 mb-1 uppercase tracking-wider">Where are you?</div>
-          <select
-            value={nodeHint}
-            onChange={(e) => onNodeChange(e.target.value)}
-            className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"
-          >
-            <option value="">(pick location — optional)</option>
-            {sortedNodes.map((n) => (
-              <option key={n.id} value={n.id}>
-                {n.type}: {n.name}
-              </option>
-            ))}
-          </select>
-        </label>
+          <LocationPicker nodes={sortedNodes} value={nodeHint} onChange={onNodeChange} />
+        </div>
         <div>
           <div className="text-xs text-slate-400 mb-1 uppercase tracking-wider">Accessibility</div>
           <AccessibilityDrawer me={me} onUpdate={setMe} />
@@ -274,6 +265,11 @@ export default function FanPage() {
             </motion.div>
           )}
         </AnimatePresence>
+      </section>
+
+      <section aria-labelledby="route-heading" className="mb-6">
+        <h2 id="route-heading" className="text-xs text-slate-400 mb-2 uppercase tracking-wider">Get me to the nearest…</h2>
+        <RouteFinder key={nodeHint} fromId={nodeHint} me={me} active={active} nodesById={nodesById} />
       </section>
 
       <section aria-labelledby="live-guidance-heading">
