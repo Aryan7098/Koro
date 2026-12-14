@@ -91,6 +91,8 @@ export function setToken(token: string | null): void {
 
 // ---------- request helper -----------------------------------------------
 
+const UNREACHABLE = "Can't reach the Koro server right now. Check your connection, or try again in a moment.";
+
 async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
@@ -99,11 +101,18 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   };
   if (token && !headers.authorization) headers.authorization = `bearer ${token}`;
 
-  const res = await fetch(`${BASE}${path}`, {
-    ...init,
-    credentials: 'include',
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      ...init,
+      credentials: 'include',
+      headers,
+    });
+  } catch {
+    // fetch only rejects when the server can't be reached at all (down, DNS, CORS, offline).
+    throw new Error(UNREACHABLE);
+  }
+  if ([502, 503, 504].includes(res.status)) throw new Error(UNREACHABLE);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${await res.text()}`);
   return res.json();
 }
